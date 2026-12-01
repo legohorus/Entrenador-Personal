@@ -19,13 +19,18 @@ public class CatalogoDeRutinas {
 
     /**
      * Inicialización del catálogo de rutinas
-     * @param maxRutinasEnCatalogo tamaño maximo del catalogo
+     * @param maxRutinasEnCatalogo tamaño máximo del catálogo
      */
     public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
         rutinas = new Rutina[maxRutinasEnCatalogo];
         numRutinas = 0;
     }
 
+    /**
+    * Metodo agregarRutina, que añade una rutina al catálogo de rutinas
+     * @param rutina Rutina a añadir
+     * @return agregado, que devuelve [@code true] si el catálogo no está completo y [@code false] en caso inverso.
+    */
     public boolean agregarRutina(Rutina rutina) {
         // Añade una rutina al catálogo (si está completo, muestra un mensaje de error)
         boolean agregado = false;
@@ -40,7 +45,11 @@ public class CatalogoDeRutinas {
         return agregado;
         // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO LA RUTINA
     }
-
+    /**
+     * Metodo buscarRutinaPorNombre, que filtra el catálogo de rutinas para localizar una en concreto.
+     * @param texto Nombre de la rutina a buscar.
+     * @return resultado, que devuelve la rutina buscada.
+    */
     public Rutina[] buscarRutinaPorNombre(String texto) {
         // Busca rutinas cuyo nombre contenga el texto (sin distinguir mayúsculas) y devuelve todas las encontradas
         // @todo MODIFICAR PARA DEVOLVER LAS RUTINAS ENCONTRADAS
@@ -60,7 +69,9 @@ public class CatalogoDeRutinas {
         }
         return resultado;
     }
-
+    /**
+     * Metodo guardarRutinasEnArchivo, que almacena en un fichero las rutinas presentadas.
+    */
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
         try (FileWriter fileWriter = new FileWriter(nombreArchivo, StandardCharsets.UTF_8)) {
             for (int i = 0; i < numRutinas; i++) {
@@ -69,6 +80,14 @@ public class CatalogoDeRutinas {
         }
         // Guarda las rutinas en un archivo de texto
     }
+
+    /**
+     * Metodo cargarRutinasDeArchivo, que carga en pantalla el fichero de rutinas buscado.
+     * @param nombreArchivo nombre del archivo en donde contiene las rutinas.
+     * @param maxEjercicios Número máximo de ejercicios posibles.
+     * @param maxEstiramientos Número máximo de estiramientos posibles
+     * @throws IOException Excepción premeditada en caso de error.
+     */
 
     public void cargarRutinasDeArchivo(String nombreArchivo, int maxEjercicios, int maxEstiramientos) throws IOException {
         // Carga las rutinas desde un archivo de texto y las añade al catálogo
@@ -99,18 +118,30 @@ public class CatalogoDeRutinas {
         }
     }
 
+    /**
+     * Metodo catálogoCompleto, que comprueba si el catálogo de rutinas está lleno.
+     * @return numRutinas, que devuelve [@code true] si está completo y [@code false] en caso contrario.
+     */
     public boolean catalogoCompleto() {
         // Comprueba si el catálogo de rutinas está completo
         return numRutinas == rutinas.length;
         // @todo MODIFICAR PARA DEVOLVER SI ESTÁ COMPLETO
     }
 
-    public int numRutinas() {
-        // Devuelve el número de rutinas en el catálogo
-        return numRutinas; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE RUTINAS
-    }
+/**
+ * @return Devuelve el número de ejercicios de la rutina
+ */
 
-    public void eliminarRutina(Rutina seleccionada) {
+ public int numRutinas() {
+     // Devuelve el número de rutinas en el catálogo
+     return numRutinas; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE RUTINAS
+ }
+
+    /**
+     * metodo eliminarRutina, que elimina la rutina seleccionada.
+     * @param seleccionada , rutina a eliminar.
+     */
+ public void eliminarRutina(Rutina seleccionada) {
         // Elimina una rutina del catálogo
         int pos = -1;
         for (int i = 0; i < numRutinas; i++) {
@@ -125,4 +156,4 @@ public class CatalogoDeRutinas {
             numRutinas--;
             }
         }
-    }
+}
