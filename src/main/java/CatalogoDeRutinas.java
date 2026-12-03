@@ -67,6 +67,7 @@ public class CatalogoDeRutinas {
     }
     /**
      * Metodo guardarRutinasEnArchivo, que almacena en un fichero las rutinas presentadas.
+     * @throws IOException Excepción premeditada en caso de error.
     */
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
         try (FileWriter fileWriter = new FileWriter(nombreArchivo, StandardCharsets.UTF_8)) {
