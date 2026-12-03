@@ -1,4 +1,6 @@
+import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class PlanificadorSemanal {
 
@@ -43,6 +45,17 @@ public class PlanificadorSemanal {
     }
 
     public void guardarPlanEnArchivo(String nombreArchivo) throws IOException {
+        try (FileWriter fileWriter = new FileWriter(nombreArchivo, StandardCharsets.UTF_8)) {
+            for (int i = 0; i < dias.length; i++) {
+                String texto;
+                if (dias[i] == null) {
+                    texto = "Descanso";
+                } else {
+                    texto = dias[i].getNombre();
+                }
+                fileWriter.write(Utilidades.posicionADiaSemana(i) + ": " + texto + "\n");
+            }
+        }
         // Guarda el planificador semanal en un archivo de texto
     }
     public int calcularAncho(){
