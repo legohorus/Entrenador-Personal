@@ -32,7 +32,6 @@ public class CatalogoDeRutinas {
      * @return agregado, que devuelve [@code true] si el catálogo no está completo y [@code false] en caso inverso.
     */
     public boolean agregarRutina(Rutina rutina) {
-        // Añade una rutina al catálogo (si está completo, muestra un mensaje de error)
         boolean agregado = false;
         if (catalogoCompleto()) {
             System.out.print("No se pueden añadir más rutinas.");
@@ -43,7 +42,6 @@ public class CatalogoDeRutinas {
             agregado = true;
         }
         return agregado;
-        // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO LA RUTINA
     }
     /**
      * Metodo buscarRutinaPorNombre, que filtra el catálogo de rutinas para localizar una en concreto.
@@ -51,8 +49,6 @@ public class CatalogoDeRutinas {
      * @return resultado, que devuelve la rutina buscada.
     */
     public Rutina[] buscarRutinaPorNombre(String texto) {
-        // Busca rutinas cuyo nombre contenga el texto (sin distinguir mayúsculas) y devuelve todas las encontradas
-        // @todo MODIFICAR PARA DEVOLVER LAS RUTINAS ENCONTRADAS
         int cuenta = 0;
         for (int i = 0; i < numRutinas; i++) {
             if (rutinas[i].getNombre().toLowerCase().contains(texto.toLowerCase())) {
@@ -78,7 +74,6 @@ public class CatalogoDeRutinas {
                 fileWriter.write(rutinas[i].toRawString());
             }
         }
-        // Guarda las rutinas en un archivo de texto
     }
 
     /**
@@ -90,7 +85,6 @@ public class CatalogoDeRutinas {
      */
 
     public void cargarRutinasDeArchivo(String nombreArchivo, int maxEjercicios, int maxEstiramientos) throws IOException {
-        // Carga las rutinas desde un archivo de texto y las añade al catálogo
         try(BufferedReader bufferedReader = new BufferedReader(new FileReader(nombreArchivo, StandardCharsets.UTF_8))) {
             String linea = bufferedReader.readLine();
             while (!catalogoCompleto() && linea != null){
@@ -123,9 +117,7 @@ public class CatalogoDeRutinas {
      * @return numRutinas, que devuelve [@code true] si está completo y [@code false] en caso contrario.
      */
     public boolean catalogoCompleto() {
-        // Comprueba si el catálogo de rutinas está completo
         return numRutinas == rutinas.length;
-        // @todo MODIFICAR PARA DEVOLVER SI ESTÁ COMPLETO
     }
 
 /**
@@ -133,8 +125,7 @@ public class CatalogoDeRutinas {
  */
 
  public int numRutinas() {
-     // Devuelve el número de rutinas en el catálogo
-     return numRutinas; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE RUTINAS
+     return numRutinas;
  }
 
     /**
@@ -142,7 +133,6 @@ public class CatalogoDeRutinas {
      * @param seleccionada , rutina a eliminar.
      */
  public void eliminarRutina(Rutina seleccionada) {
-        // Elimina una rutina del catálogo
         int pos = -1;
         for (int i = 0; i < numRutinas; i++) {
             if (rutinas[i] == seleccionada) {
