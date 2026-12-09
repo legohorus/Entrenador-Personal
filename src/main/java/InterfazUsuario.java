@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.util.Scanner;
 
 public class InterfazUsuario {
@@ -7,11 +8,22 @@ public class InterfazUsuario {
     private int maxEstiramientos;
 
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo) {
+        this.maxEjercicios = maxEjercicios;
+        this.maxEstiramientos = maxEstiramientos;
+        planificador = new PlanificadorSemanal();
+        catalogo = new CatalogoDeRutinas(maxRutinasEnCatalogo);
         // Inicialización de la herramienta de entrenamiento
     }
 
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo, String archivoRutinas) {
         this(maxEjercicios, maxEstiramientos, maxRutinasEnCatalogo);
+        planificador = new PlanificadorSemanal();
+        catalogo = new CatalogoDeRutinas(maxRutinasEnCatalogo);
+        try {
+            catalogo.cargarRutinasDeArchivo(archivoRutinas, maxEjercicios, maxEstiramientos);
+        }catch (IOException ex){
+            System.out.println("Error al cargar el archivo.");
+        }
 
         // Cargar las rutinas predefinidas al iniciar la aplicación
     }
@@ -23,10 +35,58 @@ public class InterfazUsuario {
     }
 
     private void menuPrincipal(Scanner scanner) {
+        int opcion = 0;
+        do {
+            System.out.println("--- Menú Principal ---");
+            System.out.println("1. Agregar Rutina");
+            System.out.println("2. Consultar/Editar Rutina");
+            System.out.println("3. Planificar Entrenamientos");
+            System.out.println("4. Guardar Rutinas");
+            System.out.println("5. Cargar Rutinas");
+            System.out.println("6. Guardar Plan Semanal");
+            System.out.println("7. Salir");
+            System.out.println();
+            opcion = Utilidades.leerNumero(scanner, "Elige una opción: ", 1, 7);
+            switch (opcion) {
+                case 1: agregarRutina(scanner);
+                break;
+                case 2: consultarRutina(scanner);
+                break;
+                case 3: planificarEntrenamientos(scanner);
+                break;
+                case 4: guardarRutinas(scanner);
+                break;
+                case 5: cargarRutinas(scanner);
+                break;
+                case 6: guardarPlanSemanal(scanner);
+                break;
+                case 7: break;
+            }
+        }while (opcion != 7);
         // Muestra el menú principal y gestiona la entrada del usuario para dirigirlo a la opción seleccionada
     }
 
     private void agregarRutina(Scanner scanner) {
+        System.out.print("Nombre de la rutina: ");
+        String nombre = scanner.nextLine();
+        Rutina aux = new Rutina(nombre, maxEjercicios, maxEstiramientos);
+        System.out.print("Introduce los ejercicios (una línea por ejercicio, escribe 'fin' para terminar):");
+        String linea = scanner.nextLine();
+        while (!linea.equalsIgnoreCase("fin")){
+            aux.agregarEjercicio(linea);
+            linea = scanner.nextLine();
+        }
+        System.out.print("Introduce los estiramientos (una línea por estiramiento, escribe 'fin' para terminar):");
+        linea = scanner.nextLine();
+        while (!linea.equalsIgnoreCase("fin")){
+            aux.agregarEstiramiento(linea);
+            linea = scanner.nextLine();
+        }
+        if (catalogo.agregarRutina(aux)){
+            System.out.println("¡Rutina agregada exitosamente!");
+        }else {
+            System.out.println("No se pudo añadir la rutina.");
+        }
         // Solicita al usuario los datos de la rutina y la añade al catálogo
     }
 
@@ -53,14 +113,38 @@ public class InterfazUsuario {
     }
 
     private void guardarRutinas(Scanner scanner) {
+        System.out.print("Introduce el nombre del archivo donde guardar las rutinas: ");
+        String nombre = scanner.nextLine();
+        try {
+            catalogo.guardarRutinasEnArchivo(nombre);
+            System.out.println("Rutinas guardadas en " + nombre);
+        }catch (IOException ex){
+            System.out.println("Error al guardar el archivo.");
+        }
         // Solicita al usuario un nombre de archivo y guarda las rutinas en ese archivo
     }
 
     private void cargarRutinas(Scanner scanner) {
+        System.out.print("Introduce la ruta del archivo de donde cargar las rutinas: ");
+        String nombre = scanner.nextLine();
+        try {
+            catalogo.cargarRutinasDeArchivo(nombre, maxEjercicios, maxEstiramientos);
+            System.out.println("Rutinas cargadas desde " + nombre);
+        }catch (IOException ex){
+            System.out.println("Error al cargar el archivo.");
+        }
         // Solicita al usuario un nombre de archivo y carga las rutinas desde ese archivo
     }
 
     private void guardarPlanSemanal(Scanner scanner) {
+        System.out.print("Introduce el nombre del archivo donde guardar el plan semanal: ");
+        String nombre = scanner.nextLine();
+        try {
+            catalogo.guardarRutinasEnArchivo(nombre);
+            System.out.println("Plan semanal guardado en " + nombre);
+        }catch (IOException ex){
+            System.out.println("Error al guardar el archivo.");
+        }
         // Solicita al usuario un nombre de archivo y guarda el plan semanal en ese archivo
     }
 }
