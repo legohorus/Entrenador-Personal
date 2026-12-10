@@ -7,7 +7,7 @@ public class Main {
         if(a>=0 && b>=0 && c>=0){
             new InterfazUsuario(a, b, c, args[3]).iniciar();
         }else{
-            System.out.println("Uso: java Main ...");
+            System.out.println("Uso: java Main <maxEjerciciosPorRutina> <maxEstiramientosPorRutina> <maxRutinasEnCatalogo> [archivoRutinas]\n");
         }
 
     }
