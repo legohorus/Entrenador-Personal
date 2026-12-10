@@ -14,6 +14,7 @@ public class PlanificadorSemanal {
     }
     /**
      * Metodo agregarEntrenamiento, de tipo void, que permite añadir un entrenamiento según determinado día y rutina.
+     * (Planifica una rutina en un día de la semana (0 = lunes ... 6 = domingo))
      * @param rutina rutina a la que añadir el entrenamiento
      * @param dia Día (de tipo entero habiendo usado el conversor diaASemana) al que añadir el entrenamiento
     */
@@ -21,11 +22,11 @@ public class PlanificadorSemanal {
         if (dia >= 0 && dia < dias.length){
             dias[dia] = rutina;
         }
-        // Planifica una rutina en un día de la semana (0 = lunes ... 6 = domingo)
     }
 
     /**
      * Metodo toString para crear una tabla con determinado ancho y largo
+     * Devuelve una representación en forma de tabla del planificador semanal
      * @return sb.toString, que devuelve la tabla pedida
      */
     @Override
@@ -50,8 +51,6 @@ public class PlanificadorSemanal {
         sb.append(separador).append("\n");
         sb.append("\n");
         return sb.toString();
-        // Devuelve una representación en forma de tabla del planificador semanal
-        // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
     /**
