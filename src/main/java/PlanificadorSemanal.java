@@ -6,11 +6,17 @@ public class PlanificadorSemanal {
 
     private Rutina[] dias;
 
+    /**
+     * Constructor PlanificadorSemanal, que permite su inicialización
+     */
     public PlanificadorSemanal() {
         dias = new Rutina[7];
-        // Inicialización del planificador semanal
     }
-
+    /**
+     * Metodo agregarEntrenamiento, de tipo void, que permite añadir un entrenamiento según determinado día y rutina.
+     * @param rutina rutina a la que añadir el entrenamiento
+     * @param dia Día (de tipo entero habiendo usado el conversor diaASemana) al que añadir el entrenamiento
+    */
     public void agregarEntrenamiento(int dia, Rutina rutina) {
         if (dia >= 0 && dia < dias.length){
             dias[dia] = rutina;
@@ -18,6 +24,10 @@ public class PlanificadorSemanal {
         // Planifica una rutina en un día de la semana (0 = lunes ... 6 = domingo)
     }
 
+    /**
+     * Metodo toString para crear una tabla con determinado ancho y largo
+     * @return sb.toString, que devuelve la tabla pedida
+     */
     @Override
     public String toString() {
         int ancho = this.calcularAncho();
@@ -44,6 +54,11 @@ public class PlanificadorSemanal {
         // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
+    /**
+     * metodo guardarPlanEnArchivo, que administra en un fichero el nuevo planificador semanal.
+     * @param nombreArchivo título del archivo de texto en donde se desea almacenar el planificador semanal.
+     * @throws IOException Excepción prevista para el guardado del archivo.
+     */
     public void guardarPlanEnArchivo(String nombreArchivo) throws IOException {
         try (FileWriter fileWriter = new FileWriter(nombreArchivo, StandardCharsets.UTF_8)) {
             for (int i = 0; i < dias.length; i++) {
@@ -56,8 +71,12 @@ public class PlanificadorSemanal {
                 fileWriter.write(Utilidades.posicionADiaSemana(i) + ": " + texto + "\n");
             }
         }
-        // Guarda el planificador semanal en un archivo de texto
     }
+
+    /**
+     * metodo calcularAncho, que busca establecer el ancho de la tabla en donde se recoge el planificador semanal.
+     * @return ancho, entero enviado a toString para elaborar la tabla
+     */
     public int calcularAncho(){
         int mayor = 0;
         for (int i = 0; i < dias.length; i++) {
