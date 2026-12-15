@@ -39,10 +39,10 @@ public class InterfazUsuario {
     /**
      * Inicialización de la herramienta de entrenamiento cargando un archivo con un catalogo
      * (Carga las rutinas predefinidas al iniciar la aplicación)
-     * @param maxEjercicios
-     * @param maxEstiramientos
-     * @param maxRutinasEnCatalogo
-     * @param archivoRutinas
+     * @param maxEjercicios maximo de ejercicios permitidos por rutina
+     * @param maxEstiramientos maximo de estiramientos permitidos por rutina
+     * @param maxRutinasEnCatalogo capacidad maxima del catalogo de rutinas
+     * @param archivoRutinas archivo del que se desea extraer las rutinas
      */
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo, String archivoRutinas) {
         this(maxEjercicios, maxEstiramientos, maxRutinasEnCatalogo);
@@ -209,7 +209,7 @@ public class InterfazUsuario {
 
     /**
      * Inicia el proceso de planificación de entrenamientos, permite agregar entrenamientos a cada dia de la semana
-     * @param scanner
+     * @param scanner entrada de datos
      */
     private void planificarEntrenamientos(Scanner scanner) {
         System.out.println("Planificación de entrenamientos para la semana:");
