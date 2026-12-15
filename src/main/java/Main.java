@@ -1,3 +1,6 @@
+/**
+ * clase Main
+ */
 public class Main {
     /**
      * Metodo inicializador main, que inicia el Planificador Semanal comprobando antes los íntegros y los argumentos.

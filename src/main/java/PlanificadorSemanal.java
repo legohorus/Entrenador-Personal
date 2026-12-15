@@ -2,6 +2,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * clase PlanificadorSemanal, que guarda las distintas rutinas asociadas a cada dia. Puede imprimirse una representacion por pantalla.
+ */
 public class PlanificadorSemanal {
 
     private Rutina[] dias;
