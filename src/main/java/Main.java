@@ -1,4 +1,8 @@
 public class Main {
+    /**
+     * Metodo inicializador main, que inicia el Planificador Semanal comprobando antes los íntegros y los argumentos.
+     * @param args, Cadena de enteros con los argumentos.
+     */
     public static void main(String[] args) {
         // Comprueba los argumentos de la línea de comandos y lanza la interfaz de usuario
         try {
@@ -24,6 +28,12 @@ public class Main {
         }
 
     }
+
+    /**
+     * Metodo numeroNoNegativo, que comprueba si un String contiene números negativos.
+     * @param nombre Cadena de texto que incluye al entero.
+     * @return n, que devuelve el entero tras haber hecho la comprobación.
+     */
     private static int numeroNoNegativo(String nombre){
         int n;
         try{
