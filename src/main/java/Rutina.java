@@ -63,7 +63,7 @@ public class Rutina {
     /**
      * Añade un ejercicio a la rutina (si está completa, muestra un mensaje de error)
      * @param ejercicio ejercicio a añadir
-     * @return true si se ha añadido el ejercicio y false si no se ha añadido
+     * @return [@code true] si se ha añadido el ejercicio y [@code false] si no se ha añadido
      */
     public boolean agregarEjercicio(String ejercicio) {
         boolean anadido = false;
@@ -81,7 +81,7 @@ public class Rutina {
     /**
      * Añade un estiramiento a la rutina (si está completa, muestra un mensaje de error)
      * @param estiramiento estiramiento a añadir
-     * @return true si se ha añadido el estiramiento y false si no se ha añadido
+     * @return [@code true] si se ha añadido el estiramiento y [@code false] si no se ha añadido
      */
     public boolean agregarEstiramiento(String estiramiento) {
         boolean anadido = false;
@@ -98,7 +98,7 @@ public class Rutina {
 
     /**
      * Comprueba si la rutina tiene el máximo de ejercicios
-     * @return true si la lista ejercicios tiene todas las posiciones ocupadas
+     * @return [@code true] si la lista ejercicios tiene todas las posiciones ocupadas, [@code false] si no.
      */
     public boolean ejerciciosCompletos() {
         return numEjercicios == ejercicios.length;
@@ -106,7 +106,7 @@ public class Rutina {
 
     /**
      * Comprueba si la rutina tiene el máximo de estiramientos
-     * @return true si la lista estiramientos tiene todas las posiciones ocupadas
+     * @return [@code true] si la lista estiramientos tiene todas las posiciones ocupadas, [@code false] si no.
      */
     public boolean estiramientosCompletos() {
         return numEstiramientos == estiramientos.length;
@@ -127,7 +127,7 @@ public class Rutina {
     }
 
     /**
-     * @return Devuelve una representación en forma de cadena de la rutina, para mostrar por pantalla
+     * @return Devuelve una representación en forma de cadena de texto de la rutina, para mostrar por pantalla
      */
     @Override
     public String toString() {
@@ -145,7 +145,7 @@ public class Rutina {
     }
 
     /**
-     * @return Devuelve una representación en forma de cadena de la rutina sin formato, para guardar en archivo
+     * @return Devuelve una representación en forma de cadena de texto de la rutina sin formato, para guardar en archivo
      */
     public String toRawString() {
         StringBuilder stringBuilder = new StringBuilder();

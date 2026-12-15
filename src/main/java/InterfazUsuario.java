@@ -100,7 +100,8 @@ public class InterfazUsuario {
     }
 
     /**
-     * Solicita al usuario los datos de la rutina (nombre, ejercicios y estiramientos) y la añade al catálogo
+     * Solicita al usuario los datos de la rutina (nombre, ejercicios y estiramientos) y la añade al catálogo.
+     * Finaliza cuando el usuario escribe fin, sin importar mayusculas o minusculas.
      * @param scanner entrada de datos
      */
     private void agregarRutina(Scanner scanner) {
@@ -138,7 +139,8 @@ public class InterfazUsuario {
     }
 
     /**
-     * Solicita al usuario un texto para buscar y seleccionar una rutina por su nombre
+     * Solicita al usuario un texto para buscar rutinas coincidentes y seleccionar una rutina de entre ellas.
+     * Finaliza cuando es usuario escribe -FIN-, sin importar mayusculas o minusculas
      * @param scanner entrada de datos
      * @return la rutina seleccionada por el usuario tras buscar todas las coincidencias
      */
@@ -225,7 +227,7 @@ public class InterfazUsuario {
 
     /**
      * Solicita al usuario un nombre de archivo y guarda las rutinas en ese archivo. Si hay algún error
-     * al guardar se lo comunica al usuario.
+     * al guardar se lo comunica al usuario. Distingue mayusculas y minusculas.
      * @param scanner entrada de datos
      */
     private void guardarRutinas(Scanner scanner) {
@@ -241,7 +243,7 @@ public class InterfazUsuario {
 
     /**
      * Solicita al usuario un nombre de archivo y carga las rutinas desde ese archivo Si hay algún error
-     * al cargar se lo comunica al usuario.
+     * al cargar se lo comunica al usuario. Distingue mayusculas y minusculas.
      * @param scanner entrada de datos
      */
     private void cargarRutinas(Scanner scanner) {
@@ -257,7 +259,7 @@ public class InterfazUsuario {
 
     /**
      * Solicita al usuario un nombre de archivo y guarda el plan semanal en ese archivo. Si hay algún error
-     * al guardar se lo comunica al usuario.
+     * al guardar se lo comunica al usuario. Distingue mayusculas y minusculas.
      * @param scanner entrada de datos
      */
     private void guardarPlanSemanal(Scanner scanner) {

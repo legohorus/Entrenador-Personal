@@ -55,6 +55,7 @@ public class PlanificadorSemanal {
 
     /**
      * metodo guardarPlanEnArchivo, que guarda en un fichero el nuevo planificador semanal.
+     * Distingue mayusculas y minusculas.
      * @param nombreArchivo nombre del archivo de texto en donde se desea almacenar el planificador semanal.
      * @throws IOException Excepción prevista para el guardado del archivo.
      */

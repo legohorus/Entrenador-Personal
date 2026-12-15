@@ -46,6 +46,7 @@ public class CatalogoDeRutinas {
     }
     /**
      * Metodo buscarRutinaPorNombre, que filtra el catálogo de rutinas para localizar una en concreto.
+     * No distingue mayusculas de minusculas
      * @param texto Nombre de la rutina a buscar.
      * @return resultado, que devuelve la rutina buscada, si no la encuentra, devuelve una rutina de longitud 0.
     */
@@ -68,6 +69,7 @@ public class CatalogoDeRutinas {
     }
     /**
      * Metodo guardarRutinasEnArchivo, que almacena en un fichero las rutinas del catalogo.
+     * Distingue mayusculas y minusculas.
      * @throws IOException Excepción premeditada en caso de error.
     */
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
@@ -80,6 +82,7 @@ public class CatalogoDeRutinas {
 
     /**
      * Metodo cargarRutinasDeArchivo, que carga el fichero de rutinas desde un archivo.
+     * Distingue mayusculas y minusculas.
      * @param nombreArchivo nombre del archivo que contiene las rutinas.
      * @param maxEjercicios Número máximo de ejercicios posibles.
      * @param maxEstiramientos Número máximo de estiramientos posibles
