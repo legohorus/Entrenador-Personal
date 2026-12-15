@@ -82,11 +82,10 @@ public class PlanificadorSemanal {
             mayor = Math.max(mayor, Utilidades.posicionADiaSemana(i).length());
         }
         for (int i = 0; i < dias.length; i++) {
-            if (dias[i] != null) {                       // las casillas vacías no cuentan
+            if (dias[i] != null) {
                 mayor = Math.max(mayor, dias[i].getNombre().length());
             }
         }
-        int ancho = mayor + 1;
-        return ancho;
+        return mayor + 1;
     }
 }
