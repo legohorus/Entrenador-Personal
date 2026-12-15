@@ -13,9 +13,9 @@ public class PlanificadorSemanal {
         dias = new Rutina[7];
     }
     /**
-     * Metodo agregarEntrenamiento, de tipo void, que permite añadir un entrenamiento según determinado día y rutina.
+     * Metodo agregarEntrenamiento, de tipo void, que permite añadir un entrenamiento según un determinado día y rutina.
      * (Planifica una rutina en un día de la semana (0 = lunes ... 6 = domingo))
-     * @param rutina rutina a la que añadir el entrenamiento
+     * @param rutina rutina a añadir al entrenamiento
      * @param dia Día (de tipo entero habiendo usado el conversor diaASemana) al que añadir el entrenamiento
     */
     public void agregarEntrenamiento(int dia, Rutina rutina) {
@@ -54,8 +54,8 @@ public class PlanificadorSemanal {
     }
 
     /**
-     * metodo guardarPlanEnArchivo, que administra en un fichero el nuevo planificador semanal.
-     * @param nombreArchivo título del archivo de texto en donde se desea almacenar el planificador semanal.
+     * metodo guardarPlanEnArchivo, que guarda en un fichero el nuevo planificador semanal.
+     * @param nombreArchivo nombre del archivo de texto en donde se desea almacenar el planificador semanal.
      * @throws IOException Excepción prevista para el guardado del archivo.
      */
     public void guardarPlanEnArchivo(String nombreArchivo) throws IOException {
@@ -73,7 +73,8 @@ public class PlanificadorSemanal {
     }
 
     /**
-     * metodo calcularAncho, que busca establecer el ancho de la tabla en donde se recoge el planificador semanal.
+     * metodo calcularAncho, que busca establecer el ancho de las celdas la tabla del planificador semanal
+     * en funcion de su contenido.
      * @return ancho, entero enviado a toString para elaborar la tabla
      */
     public int calcularAncho(){

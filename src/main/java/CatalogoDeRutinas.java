@@ -29,7 +29,8 @@ public class CatalogoDeRutinas {
     /**
     * Metodo agregarRutina, que añade una rutina al catálogo de rutinas
      * @param rutina Rutina a añadir
-     * @return agregado, que devuelve [@code true] si el catálogo no está completo y [@code false] en caso inverso.
+     * @return agregado, que devuelve [@code true] si el catálogo no está completo y [@code false] en caso contrario,
+     * es decir, si la rutina se ha agregado o no respectivamente.
     */
     public boolean agregarRutina(Rutina rutina) {
         boolean agregado = false;
@@ -46,7 +47,7 @@ public class CatalogoDeRutinas {
     /**
      * Metodo buscarRutinaPorNombre, que filtra el catálogo de rutinas para localizar una en concreto.
      * @param texto Nombre de la rutina a buscar.
-     * @return resultado, que devuelve la rutina buscada.
+     * @return resultado, que devuelve la rutina buscada, si no la encuentra, devuelve una rutina de longitud 0.
     */
     public Rutina[] buscarRutinaPorNombre(String texto) {
         int cuenta = 0;
@@ -66,7 +67,7 @@ public class CatalogoDeRutinas {
         return resultado;
     }
     /**
-     * Metodo guardarRutinasEnArchivo, que almacena en un fichero las rutinas presentadas.
+     * Metodo guardarRutinasEnArchivo, que almacena en un fichero las rutinas del catalogo.
      * @throws IOException Excepción premeditada en caso de error.
     */
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
@@ -78,8 +79,8 @@ public class CatalogoDeRutinas {
     }
 
     /**
-     * Metodo cargarRutinasDeArchivo, que carga en pantalla el fichero de rutinas buscado.
-     * @param nombreArchivo nombre del archivo en donde contiene las rutinas.
+     * Metodo cargarRutinasDeArchivo, que carga el fichero de rutinas desde un archivo.
+     * @param nombreArchivo nombre del archivo que contiene las rutinas.
      * @param maxEjercicios Número máximo de ejercicios posibles.
      * @param maxEstiramientos Número máximo de estiramientos posibles
      * @throws IOException Excepción premeditada en caso de error.

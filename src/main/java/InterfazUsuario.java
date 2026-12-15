@@ -192,7 +192,7 @@ public class InterfazUsuario {
     }
 
     /**
-     * Muestra las rutinas encontradas y solicita al usuario que elija una
+     * Muestra las rutinas encontradas y solicita al usuario que elija una. Submetodo de buscarRutinaPorNombre.
      * @param scanner entrada de datos
      * @param rutinas array de las rutinas con coincidencia de nombre con el texto buscado
      * @return la rutina elegida por el usuario de entre las posibles
@@ -224,7 +224,8 @@ public class InterfazUsuario {
     }
 
     /**
-     * Solicita al usuario un nombre de archivo y guarda las rutinas en ese archivo
+     * Solicita al usuario un nombre de archivo y guarda las rutinas en ese archivo. Si hay algún error
+     * al guardar se lo comunica al usuario.
      * @param scanner entrada de datos
      */
     private void guardarRutinas(Scanner scanner) {
@@ -239,7 +240,8 @@ public class InterfazUsuario {
     }
 
     /**
-     * Solicita al usuario un nombre de archivo y carga las rutinas desde ese archivo
+     * Solicita al usuario un nombre de archivo y carga las rutinas desde ese archivo Si hay algún error
+     * al cargar se lo comunica al usuario.
      * @param scanner entrada de datos
      */
     private void cargarRutinas(Scanner scanner) {
@@ -254,7 +256,8 @@ public class InterfazUsuario {
     }
 
     /**
-     * Solicita al usuario un nombre de archivo y guarda el plan semanal en ese archivo
+     * Solicita al usuario un nombre de archivo y guarda el plan semanal en ese archivo. Si hay algún error
+     * al guardar se lo comunica al usuario.
      * @param scanner entrada de datos
      */
     private void guardarPlanSemanal(Scanner scanner) {

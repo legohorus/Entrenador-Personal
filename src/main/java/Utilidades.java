@@ -15,7 +15,7 @@ public class Utilidades {
      * Muestra un mensaje y lee una cadena (línea completa) por teclado
      * @param teclado entrada
      * @param s linea a imprimir
-     * @return la siguiente linea que entra por la entrada
+     * @return la siguiente linea que entra por la entrada de datos
      */
     public static String leerCadena(Scanner teclado, String s) {
         System.out.print(s);
@@ -25,7 +25,7 @@ public class Utilidades {
     /**
      * Muestra un mensaje y lee un número por teclado (si no es un número o está fuera de rango, vuelve a
      * solicitarlo)
-     * @param teclado entrada
+     * @param teclado entrada de datos
      * @param mensaje mensaje a mostrar
      * @param minimo valor minimo del rango
      * @param maximo valor maximo del rango
@@ -50,7 +50,7 @@ public class Utilidades {
     /**
      * Muestra un mensaje, lee un día de la semana por teclado (L, M, X, J, V, S, D) y devuelve su posición
      * dentro de la semana (0-6). Si la entrada no es válida, vuelve a solicitarla
-     * @param teclado entrada
+     * @param teclado entrada de datos
      * @param mensaje mensaje a mostrar
      * @return la posicion del dia de la semana (0-6), una vez validado
      */
