@@ -3,13 +3,17 @@ public class Main {
         // Comprueba los argumentos de la línea de comandos y lanza la interfaz de usuario
         try {
             boolean validez = args.length==3 || args.length==4;
-            int a = numeroNoNegativo(args[0]);
-            int b = numeroNoNegativo(args[1]);
-            int c = numeroNoNegativo(args[2]);
-            boolean noNulo = args [0] != null && args [1] != null && args [2] != null;
-            if (noNulo && a >= 0 && b >= 0 && c >= 0 && validez && args.length==4) {
+            int a = 0;
+            int b = 0;
+            int c = 0;
+            if (validez){
+                a = numeroNoNegativo(args[0]);
+                b = numeroNoNegativo(args[1]);
+                c = numeroNoNegativo(args[2]);
+            }
+            if (a >= 0 && b >= 0 && c >= 0 && validez && args.length==4) {
                 new InterfazUsuario(a, b, c, args[3]).iniciar();
-            } else if (noNulo && a >= 0 && b >= 0 && c >= 0 && validez) {
+            } else if (a >= 0 && b >= 0 && c >= 0 && validez) {
              new InterfazUsuario(a, b, c).iniciar();
             }
             else {
