@@ -6,9 +6,13 @@ public class Main {
             int a = numeroNoNegativo(args[0]);
             int b = numeroNoNegativo(args[1]);
             int c = numeroNoNegativo(args[2]);
-            if (a >= 0 && b >= 0 && c >= 0) {
+            boolean noNulo = args [0] != null && args [1] != null && args [2] != null;
+            if (noNulo && a >= 0 && b >= 0 && c >= 0 && validez && args.length==4) {
                 new InterfazUsuario(a, b, c, args[3]).iniciar();
-            } else {
+            } else if (noNulo && a >= 0 && b >= 0 && c >= 0 && validez) {
+             new InterfazUsuario(a, b, c).iniciar();
+            }
+            else {
                 System.out.println("Uso: java Main <maxEjerciciosPorRutina> <maxEstiramientosPorRutina> <maxRutinasEnCatalogo> [archivoRutinas]\n");
             }
         } catch(Exception e) {
