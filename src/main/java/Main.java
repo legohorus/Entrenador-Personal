@@ -3,11 +3,11 @@
  */
 public class Main {
     /**
-     * Metodo inicializador main, que inicia el Planificador Semanal comprobando antes los íntegros y los argumentos.
+     * Metodo inicializador main, que inicia el Planificador Semanal, lanzando la
+     * interfaz de usuario, comprobando antes los íntegros y los argumentos de la liena de comandos.
      * @param args, Cadena de enteros con los argumentos.
      */
     public static void main(String[] args) {
-        // Comprueba los argumentos de la línea de comandos y lanza la interfaz de usuario
         try {
             boolean validez = args.length==3 || args.length==4;
             int a = 0;
